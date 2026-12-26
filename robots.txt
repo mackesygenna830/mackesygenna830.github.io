@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mackesygenna830.github.io/sitemap.xml
