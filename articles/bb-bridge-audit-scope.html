@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What a Bridge Audit Covers and What It Leaves Out — Bridge Briefing</title>
+<meta name="description" content="A bridge audit is frequently presented as a seal of approval. The report is published, the logo is added to a website, and users are invited to conclude that the contracts…">
+<link rel="canonical" href="https://mackesygenna830.github.io/articles/bb-bridge-audit-scope.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bridge Briefing">
+<meta property="og:title" content="What a Bridge Audit Covers and What It Leaves Out — Bridge Briefing">
+<meta property="og:description" content="A bridge audit is frequently presented as a seal of approval. The report is published, the logo is added to a website, and users are invited to conclude that the contracts…">
+<meta property="og:url" content="https://mackesygenna830.github.io/articles/bb-bridge-audit-scope.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%2316130f'/%3E%3Ctext%20x='16'%20y='22'%20font-size='14'%20font-family='Georgia'%20font-weight='700'%20text-anchor='middle'%20fill='%23f6f1e6'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Bridge Briefing" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="t-broadsheet">
+<header class="mast"><div class="wrap mast-top"><span>Independent bridge coverage</span><span>Security &amp; comparisons</span><span>Est. 2026</span></div>
+<div class="wrap mast-main"><a class="mast-name" href="../index.html">Bridge Briefing</a>
+<nav class="mast-nav"><a href="../index.html">Front page</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></nav></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">What a Bridge Audit Covers and What It Leaves Out</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Security</span>
+<h1>What a Bridge Audit Covers and What It Leaves Out</h1>
+<p class="dek">A bridge audit is frequently presented as a seal of approval. The report is published, the logo is added to a website, and users are invited to conclude that the contracts…</p>
+<div class="meta"><span>By Bridge Briefing Editors</span><span class="dot">·</span><span>November 3, 2026</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="post-body"><h1>What a Bridge Audit Covers and What It Leaves Out</h1>
+<p>A bridge audit is frequently presented as a seal of approval. The report is published, the logo is added to a website, and users are invited to conclude that the contracts have been checked and the funds are safe. That reading asks too much of the document. An audit is a bounded exercise: a set of reviewers, a fixed codebase, a limited period and a particular method. Understanding those boundaries is more useful than counting the number of firms involved.</p>
+<h2>What the Report Actually Examines</h2>
+<p>Most bridge audits begin with a scope statement, and that statement is the first thing to read. It names the repositories, the commit hashes and the contracts under review. For a bridge, the interesting code usually includes the source-chain escrow or pool contracts, the destination-chain minting or release logic, the message verification layer and the accounting that ties them together. A thorough engagement will also examine access controls, pause mechanisms and upgrade paths, because in bridge contracts those are not administrative afterthoughts; they are part of the attack surface.</p>
+<p>The method matters as much as the scope. A line-by-line manual review, a fuzzing campaign, a formal verification exercise and a public contest each find different classes of defect. A report that lists findings by severity is useful, but so is the section describing what the reviewers did not do.</p>
+<h2>The Boundaries of the Code</h2>
+<p>Audits stop at the edge of the repository. If a bridge depends on an external library, a light-client implementation maintained elsewhere or a third-party token contract, those components are often treated as given. Off-chain infrastructure is a further gap. Relayers, keepers, bots that watch for failed transactions and the backend that quotes routes may all sit outside the reviewed code, even though a fault in any of them can strand or misdirect user funds.</p>
+<p>Deployment is another boundary. Reviewers typically inspect a codebase, not the transaction that deployed it. Whether the bytecode matches the audited source, whether constructor arguments were set as intended and whether the proxy administrator is the address the documentation claims are questions for a separate check. The same applies to the frontend, which can be altered without touching a single contract.</p>
+<h2>Risks That Live Outside the Repository</h2>
+<p>Some of the largest bridge losses have had little to do with a clever bug in Solidity. They have come from compromised keys, weak signer practices, a malicious upgrade or a governance vote that moved control of funds. An audit rarely tests how a multisig is operated: who holds the keys, whether signers use separate machines, how a transaction is simulated before signing and what happens when a signer leaves the team. Those are operational facts, and they change over time.</p>
+<p>Infrastructure deserves similar scepticism. Domain registration, DNS records, the RPC endpoints a frontend relies on and the release process for the web app all shape what a user actually signs. A contract can be flawless and still be reached through a poisoned interface.</p>
+<h2>Economic Assumptions Are Not Bugs</h2>
+<p>Bridge design rests on assumptions about liquidity, incentives and market behaviour. Liquidity-pool bridges assume that enough capital will be available on the destination chain to pay withdrawals. Lock-and-mint designs assume that the asset backing a wrapped token remains where the documentation says it is. Auditors may flag a risky assumption, but they do not usually model a bank run, a sudden imbalance or a collapse in the value of collateral. Those are economic risks, and they are assessed with different tools.</p>
+<table>
+<thead>
+<tr>
+<th>Usually inside the audit</th>
+<th>Often outside the audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contract logic and accounting</td>
+<td>Key management and signer practice</td>
+</tr>
+<tr>
+<td>Access control and upgrade functions</td>
+<td>Deployment and proxy configuration</td>
+</tr>
+<tr>
+<td>Message verification code</td>
+<td>Relayers and off-chain bots</td>
+</tr>
+<tr>
+<td>Known vulnerability patterns</td>
+<td>Frontend, DNS and RPC providers</td>
+</tr>
+<tr>
+<td>Gas and edge-case behaviour</td>
+<td>Liquidity and market assumptions</td>
+</tr>
+</tbody>
+</table>
+<h2>Questions to Ask of Any Audit</h2>
+<ul>
+<li>Which commit was reviewed, and does it match the deployed bytecode?</li>
+<li>Were dependencies, libraries and off-chain services included?</li>
+<li>How many reviewers looked at the code, and for how long?</li>
+<li>Are findings closed, acknowledged or disputed, and what changed after the review?</li>
+<li>Is there a commitment to re-audit after upgrades?</li>
+<li>Who controls upgrades and pause functions today?</li>
+</ul>
+<h2>A Cautious Conclusion</h2>
+<p>An audit is evidence, not a guarantee. It tells a reader that a defined group of reviewers examined a defined body of code and found certain things. It says little about the people holding keys, the interface in front of users or the market conditions the design assumes. Treat the report as one input among several, and read the scope statement as carefully as the findings.</p></div>
+<aside class="author-box"><strong>Bridge Briefing Editors</strong><span>Bridge Briefing covers the security side of cross-chain transfers: how non-custodial bridges work, what to check before signing, and how the popular routes compare.</span></aside>
+<section class="related"><h2>More from the network</h2><div class="rel-grid"><a class="rel-card" href="https://mackesygenna830.github.io/articles/bb-multisig-mpc-light-client.html"><span class="rel-src">Bridge Briefing</span><strong>Multisig, MPC or Light Client: Who Can Actually Move Bridge Funds?</strong><span class="rel-meta">Security · November 12, 2026</span></a>
+<a class="rel-card" href="https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html"><span class="rel-src">Bridge Briefing</span><strong>The Approval You Forgot: Checking Token Allowances After Bridging</strong><span class="rel-meta">Security · November 21, 2026</span></a>
+<a class="rel-card" href="https://steffaniearanjoodu58.github.io/articles/wn-add-l2-network-to-wallet.html"><span class="rel-src">Web3 Chain News</span><strong>How to Add an L2 Network to Your Wallet Without Guessing</strong><span class="rel-meta">Guides · November 4, 2026</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>Bridge Briefing</strong><p>Bridge Briefing covers the security side of cross-chain transfers: how non-custodial bridges work, what to check before signing, and how the popular routes compare.</p></div>
+<div><h4>Sister desks</h4><ul class="f-net"><li><a href="https://steffaniearanjoodu58.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://ailasukup997.github.io/index.html">Onchain Wire</a><span class="f-focus">Troubleshooting</span></li>
+<li><a href="https://rocchiwesley809.github.io/index.html">CryptoRoute</a><span class="f-focus">Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 Bridge Briefing · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
