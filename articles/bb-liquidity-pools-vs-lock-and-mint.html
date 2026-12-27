@@ -5,16 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liquidity Pools vs Lock-and-Mint: Where the Money Sits — Bridge Briefing</title>
 <meta name="description" content="Two bridge architectures account for most of the market, and the difference between them is more than plumbing. In one, the asset a user receives is a claim on tokens held…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://mackesygenna830.github.io/articles/bb-liquidity-pools-vs-lock-and-mint.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Bridge Briefing">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Liquidity Pools vs Lock-and-Mint: Where the Money Sits — Bridge Briefing">
 <meta property="og:description" content="Two bridge architectures account for most of the market, and the difference between them is more than plumbing. In one, the asset a user receives is a claim on tokens held…">
 <meta property="og:url" content="https://mackesygenna830.github.io/articles/bb-liquidity-pools-vs-lock-and-mint.html">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Liquidity Pools vs Lock-and-Mint: Where the Money Sits — Bridge Briefing">
+<meta name="twitter:description" content="Two bridge architectures account for most of the market, and the difference between them is more than plumbing. In one, the asset a user receives is a claim on tokens held…">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%2316130f'/%3E%3Ctext%20x='16'%20y='22'%20font-size='14'%20font-family='Georgia'%20font-weight='700'%20text-anchor='middle'%20fill='%23f6f1e6'%3EBB%3C/text%3E%3C/svg%3E">
 <link rel="alternate" type="application/rss+xml" title="Bridge Briefing" href="../feed.xml">
 <link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-12-09T15:50:00+00:00">
+<meta property="article:section" content="Analysis">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://mackesygenna830.github.io/articles/bb-liquidity-pools-vs-lock-and-mint.html#article", "headline": "Liquidity Pools vs Lock-and-Mint: Where the Money Sits", "description": "Two bridge architectures account for most of the market, and the difference between them is more than plumbing. In one, the asset a user receives is a claim on tokens held…", "datePublished": "2026-12-09T15:50:00+00:00", "dateModified": "2026-12-09T15:50:00+00:00", "inLanguage": "en", "articleSection": "Analysis", "url": "https://mackesygenna830.github.io/articles/bb-liquidity-pools-vs-lock-and-mint.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mackesygenna830.github.io/articles/bb-liquidity-pools-vs-lock-and-mint.html"}, "author": {"@type": "Organization", "name": "Bridge Briefing Editors"}, "publisher": {"@type": "Organization", "name": "Bridge Briefing", "url": "https://mackesygenna830.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Bridge Briefing", "url": "https://mackesygenna830.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mackesygenna830.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://mackesygenna830.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "Liquidity Pools vs Lock-and-Mint: Where the Money Sits", "item": "https://mackesygenna830.github.io/articles/bb-liquidity-pools-vs-lock-and-mint.html"}]}]}</script>
 </head>
 <body class="t-broadsheet">
 <header class="mast"><div class="wrap mast-top"><span>Independent bridge coverage</span><span>Security &amp; comparisons</span><span>Est. 2026</span></div>
@@ -30,7 +37,7 @@
 <p>Two bridge architectures account for most of the market, and the difference between them is more than plumbing. In one, the asset a user receives is a claim on tokens held somewhere else. In the other, the asset already sits on the destination chain and is sold to the user from a pool. Where the money physically rests determines what backs the transfer, who carries the risk and what happens when the market turns nervous.</p>
 <h2>Two Ways to Move Value</h2>
 <p>A lock-and-mint bridge takes custody of tokens on the source chain, locking them in a contract or burning them, and mints a representation on the destination chain. The representation might be a standard wrapped token or a project-specific one. To return, the representation is burned and the original released. The user's balance on the destination chain is therefore a liability of the bridge, backed by assets in its custody.</p>
-<p>A liquidity-pool bridge keeps capital on both sides. To move from one chain to another, the user pays into a pool on the source side and draws the native asset from a pool on the destination side, with the bridge acting as a swap venue rather than a custodian. Stargate is the best-known example of a unified pool model, while Hop combines bonded liquidity with pools. Neither model is inherently safer; they fail in different ways.</p>
+<p>A liquidity-pool bridge keeps capital on both sides. To move from one chain to another, the user pays into a pool on the source side and draws the native asset from a pool on the destination side, with the bridge acting as a swap venue rather than a custodian. Stargate is the best-known example of a unified pool model, while Hop combines bonded liquidity with pools. Neither model is inherently safer; they fail in different ways. The moment of transfer itself, while the burn or lock is confirmed and the destination side is still pending, is examined in <a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a>.</p>
 <h2>Where the Funds Actually Are</h2>
 <table>
 <thead>
@@ -74,7 +81,7 @@
 <p>For a liquidity pool, the backing is simply the pool's inventory. There is no minted claim to redeem later, so there is no depeg in the same sense. Instead the risk shifts to availability: if the destination pool is nearly empty, the quoted rate worsens or the transfer waits for someone to rebalance the pools. Liquidity providers bear part of that cost, and may withdraw when incentives fall.</p>
 <h2>Stress Points</h2>
 <p>The two designs behave differently under pressure. A run on a lock-and-mint bridge is a test of custody: users redeem the wrapped token for the underlying, and the queue depends on how much is actually available. A run on a liquidity bridge exhausts the destination pool first; the bridge stays solvent in aggregate but cannot deliver the asset where it is wanted without new capital or a bonder willing to front it.</p>
-<p>Both models also depend on actors beyond the contracts. Lock-and-mint bridges rely on validators, guardians or multisig signers to authorise minting. Liquidity bridges rely on market makers, bonders and arbitrageurs to keep pools balanced. Circle's CCTP adds a third pattern, burning native USDC on one chain and minting on another once a set of attestations confirms the burn. Each arrangement concentrates trust somewhere; the useful exercise is locating it.</p>
+<p>Both models also depend on actors beyond the contracts. Lock-and-mint bridges rely on validators, guardians or multisig signers to authorise minting. Liquidity bridges rely on market makers, bonders and arbitrageurs to keep pools balanced. Circle's CCTP adds a third pattern, burning native USDC on one chain and minting on another once a set of attestations confirms the burn; the <a href="https://developers.circle.com/cctp">CCTP developer documentation</a> spells out how those attestations are produced and consumed. Each arrangement concentrates trust somewhere; the useful exercise is locating it.</p>
 <h2>Reading the Model Before You Bridge</h2>
 <ul>
 <li>Does the token that arrives carry the native symbol, or a wrapped prefix?</li>
@@ -89,7 +96,7 @@
 <aside class="author-box"><strong>Bridge Briefing Editors</strong><span>Bridge Briefing covers the security side of cross-chain transfers: how non-custodial bridges work, what to check before signing, and how the popular routes compare.</span></aside>
 <section class="related"><h2>More from the network</h2><div class="rel-grid"><a class="rel-card" href="https://mackesygenna830.github.io/articles/bb-reading-bridge-post-mortems.html"><span class="rel-src">Bridge Briefing</span><strong>How to Read a Bridge Post-Mortem</strong><span class="rel-meta">Analysis · December 18, 2026</span></a>
 <a class="rel-card" href="https://mackesygenna830.github.io/articles/bb-phishing-bridge-red-flags.html"><span class="rel-src">Bridge Briefing</span><strong>Seven Red Flags of a Phishing Bridge Site</strong><span class="rel-meta">Security · November 30, 2026</span></a>
-<a class="rel-card" href="https://steffaniearanjoodu58.github.io/articles/wn-stablecoins-across-chains.html"><span class="rel-src">Web3 Chain News</span><strong>Stablecoins on Different Chains — Native USDC, Bridged USDC and What Changes</strong><span class="rel-meta">Explainer · December 10, 2026</span></a></div></section>
+<a class="rel-card" href="https://steffaniearanjoodu58.github.io/articles/wn-stablecoins-different-chains.html"><span class="rel-src">Web3 Chain News</span><strong>Stablecoins on Different Chains — Native USDC, Bridged USDC and What Changes</strong><span class="rel-meta">Explainer · December 10, 2026</span></a></div></section>
 <p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
 </article>
 </main>
