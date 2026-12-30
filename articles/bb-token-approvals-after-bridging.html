@@ -1,9 +1,87 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Redirecting…</title>
-<link rel="canonical" href="https://bridgebriefing.github.io/articles/bb-token-approvals-after-bridging.html">
-<meta name="robots" content="noindex, follow">
-<meta http-equiv="refresh" content="0; url=https://bridgebriefing.github.io/articles/bb-token-approvals-after-bridging.html">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Approval You Forgot: Checking Token Allowances After Bridging — Bridge Briefing</title>
+<meta name="description" content="A bridge transfer feels finished when the tokens appear on the other chain. On EVM networks, though, the transaction that moved them may have left something behind: a…">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bridge Briefing">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Approval You Forgot: Checking Token Allowances After Bridging — Bridge Briefing">
+<meta property="og:description" content="A bridge transfer feels finished when the tokens appear on the other chain. On EVM networks, though, the transaction that moved them may have left something behind: a…">
+<meta property="og:url" content="https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Approval You Forgot: Checking Token Allowances After Bridging — Bridge Briefing">
+<meta name="twitter:description" content="A bridge transfer feels finished when the tokens appear on the other chain. On EVM networks, though, the transaction that moved them may have left something behind: a…">
 <meta name="google-site-verification" content="nI6Y41ajfFB4yxgxfSoS1_y-zXlZExpaAFL_ACVQnuE">
-<script>location.replace("https://bridgebriefing.github.io/articles/bb-token-approvals-after-bridging.html");</script>
-</head><body><p>This page has moved to <a href="https://bridgebriefing.github.io/articles/bb-token-approvals-after-bridging.html">https://bridgebriefing.github.io/articles/bb-token-approvals-after-bridging.html</a>.</p></body></html>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20fill='%2316130f'/%3E%3Ctext%20x='16'%20y='22'%20font-size='14'%20font-family='Georgia'%20font-weight='700'%20text-anchor='middle'%20fill='%23f6f1e6'%3EBB%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Bridge Briefing" href="../feed.xml">
+<link rel="stylesheet" href="../assets/style.css">
+<meta property="article:published_time" content="2026-11-21T17:40:00+00:00">
+<meta property="article:section" content="Security">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html#article", "headline": "The Approval You Forgot: Checking Token Allowances After Bridging", "description": "A bridge transfer feels finished when the tokens appear on the other chain. On EVM networks, though, the transaction that moved them may have left something behind: a…", "datePublished": "2026-11-21T17:40:00+00:00", "dateModified": "2026-11-21T17:40:00+00:00", "inLanguage": "en", "articleSection": "Security", "url": "https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html"}, "author": {"@type": "Organization", "name": "Bridge Briefing Editors"}, "publisher": {"@type": "Organization", "name": "Bridge Briefing", "url": "https://mackesygenna830.github.io/"}, "isPartOf": {"@type": "Blog", "name": "Bridge Briefing", "url": "https://mackesygenna830.github.io/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mackesygenna830.github.io/index.html"}, {"@type": "ListItem", "position": 2, "name": "Archive", "item": "https://mackesygenna830.github.io/archive.html"}, {"@type": "ListItem", "position": 3, "name": "The Approval You Forgot: Checking Token Allowances After Bridging", "item": "https://mackesygenna830.github.io/articles/bb-token-approvals-after-bridging.html"}]}]}</script>
+</head>
+<body class="t-broadsheet">
+<header class="mast"><div class="wrap mast-top"><span>Independent bridge coverage</span><span>Security &amp; comparisons</span><span>Est. 2026</span></div>
+<div class="wrap mast-main"><a class="mast-name" href="../index.html">Bridge Briefing</a>
+<nav class="mast-nav"><a href="../index.html">Front page</a><a href="../archive.html">Archive</a><a href="../about.html">About</a><a href="../feed.xml">RSS</a></nav></div></header><main class="wrap">
+<nav class="crumbs"><a href="../index.html">Home</a><span>/</span><a href="../archive.html">Archive</a><span>/</span><span class="crumb-here">The Approval You Forgot: Checking Token Allowances After Bridging</span></nav>
+<article class="post">
+<header class="post-head"><span class="kicker">Security</span>
+<h1>The Approval You Forgot: Checking Token Allowances After Bridging</h1>
+<p class="dek">A bridge transfer feels finished when the tokens appear on the other chain. On EVM networks, though, the transaction that moved them may have left something behind: a…</p>
+<div class="meta"><span>By Bridge Briefing Editors</span><span class="dot">·</span><span>November 21, 2026</span><span class="dot">·</span><span>4 min read</span></div></header>
+<div class="post-body"><h1>The Approval You Forgot: Checking Token Allowances After Bridging</h1>
+<p>A bridge transfer feels finished when the tokens appear on the other chain. On EVM networks, though, the transaction that moved them may have left something behind: a standing permission for a bridge contract to spend tokens from the wallet again. Most of the time that permission is harmless. Over months of bridging, however, approvals accumulate, and an old allowance to a forgotten contract is a door that stays unlocked.</p>
+<h2>What a Token Allowance Actually Is</h2>
+<p>ERC-20 tokens have no built-in way for a contract to pull tokens from a user's wallet. Instead, the owner calls an approve function, naming a spender and an amount; the token contract records that the spender may transfer up to that amount using transferFrom. A bridge typically needs this because the user does not send tokens directly to the bridge, but signs a transaction that lets the bridge's router collect them. <a href="https://bridgepulse.pages.dev/articles/bp-why-two-approvals.html">Why a Token Asks for Permission Twice: Approvals Explained</a> covers why that flow often produces two separate prompts.</p>
+<p>Two details matter. First, the allowance is a ceiling, not a reservation: it does not set aside tokens, and it stays in place until it is used or changed. Second, many interfaces ask for an unlimited approval, usually the largest number the token can store, so that later transfers do not require another approval transaction. That saves gas and clicks, and it also grants the spender access to every unit of that token the wallet holds now or receives later.</p>
+<h2>Why Bridging Leaves Permissions Behind</h2>
+<p>An approval usually covers the exact amount a route intends to pull, so in principle it is consumed in the same transaction. In practice, several things can leave a residue. Routes with variable fees or slippage may approve slightly more than they use. Some bridge interfaces approve a token for a router that then delegates to a pool, leaving the router's allowance intact. And unlimited approvals are, by design, never used up. A single approval made in a hurry can outlive the bridge version that requested it.</p>
+<p>There is also a quieter variant. Gasless approvals based on signed messages, such as <a href="https://eips.ethereum.org/EIPS/eip-2612">the EIP-2612 permit extension</a>, let a user grant an allowance without sending an on-chain approval transaction. The result is the same state change as an approval, just recorded through a signature. A user who only reviews ordinary transactions may not notice it.</p>
+<h2>Where the Risk Comes From</h2>
+<p>The allowance is only as safe as the spender. If the bridge contract is later upgraded, its admin keys compromised or a bug discovered in its withdrawal logic, the allowance is part of the exposed surface. An attacker who gains control of a spender can pull up to the approved amount from every wallet that granted it, without any further signature from the owner. For an unlimited allowance, that means the full current balance of that token.</p>
+<p>This is not an argument against bridge approvals; they are a normal part of using on-chain markets. It is an argument for treating them as positions to be tracked. Allowances are specific to one wallet, one token and one chain, so a tidy history on one network says nothing about another.</p>
+<h2>How to Review and Revoke</h2>
+<p>Approvals can be inspected with block explorers or dedicated allowance-checking tools that read the token contract's allowance field for a given owner and spender. Revoking usually means calling approve with a zero amount, or using a tool that does so on the user's behalf. Before revoking, confirm that the spender address and the token contract match the official documentation for the route; a careless visit to a lookalike checker is its own risk.</p>
+<p>For larger holdings, set an exact approval amount and repeat it when needed rather than granting an unlimited one. If a route is used rarely, revoke the allowance after the transfer confirms. Keeping a separate wallet for bridging, funded only with the amount at hand, limits what any forgotten approval can reach.</p>
+<h2>A Simple Routine</h2>
+<ul>
+<li>After any bridge transfer, open the wallet's approval list on both the source and destination chains.</li>
+<li>Check which spender was approved, for which token, and for what amount.</li>
+<li>Revoke allowances to old bridge versions or routes no longer in use.</li>
+<li>Prefer exact approvals for large balances and unlimited ones only for small working wallets.</li>
+<li>Re-check after major bridge upgrades or a change of interface.</li>
+<li>Review permit signatures with the same care as on-chain approvals.</li>
+</ul>
+<h2>Conclusion: Approvals Belong on the Balance Sheet</h2>
+<p>A wallet's risk is not only what it holds, but what it has permitted others to take. Checking allowances takes a few minutes after a transfer and considerably less effort than discovering, months later, that a forgotten approval to an old contract was still active.</p></div>
+<aside class="author-box"><strong>Bridge Briefing Editors</strong><span>Bridge Briefing covers the security side of cross-chain transfers: how non-custodial bridges work, what to check before signing, and how the popular routes compare.</span></aside>
+<section class="related"><h2>More from the network</h2><div class="rel-grid"><a class="rel-card" href="https://mackesygenna830.github.io/articles/bb-phishing-bridge-red-flags.html"><span class="rel-src">Bridge Briefing</span><strong>Seven Red Flags of a Phishing Bridge Site</strong><span class="rel-meta">Security · November 30, 2026</span></a>
+<a class="rel-card" href="https://mackesygenna830.github.io/articles/bb-multisig-mpc-light-client.html"><span class="rel-src">Bridge Briefing</span><strong>Multisig, MPC or Light Client: Who Can Actually Move Bridge Funds?</strong><span class="rel-meta">Security · November 12, 2026</span></a>
+<a class="rel-card" href="https://web3chainnews.github.io/articles/wn-bridged-vs-native-tokens.html"><span class="rel-src">Web3 Chain News</span><strong>Bridged vs Native Tokens — Why You End Up With Two Versions of the Same Coin</strong><span class="rel-meta">Explainer · November 22, 2026</span></a></div></section>
+<p class="net-note">This desk is part of the <a href="#network">Crypto Bridge Desk network</a> — eight independent blogs covering bridges, routes and fees.</p>
+</article>
+</main>
+<footer class="site-footer" id="network"><div class="wrap">
+<div class="f-grid">
+<div class="f-about"><strong>Bridge Briefing</strong><p>Bridge Briefing covers the security side of cross-chain transfers: how non-custodial bridges work, what to check before signing, and how the popular routes compare.</p></div>
+<div><h4>Sister desks</h4><ul class="f-net"><li><a href="https://web3chainnews.github.io/index.html">Web3 Chain News</a><span class="f-focus">Guides &amp; News</span></li>
+<li><a href="https://onchainwire.github.io/index.html">Onchain Wire</a><span class="f-focus">Troubleshooting</span></li>
+<li><a href="https://cryptoroutehq.github.io/index.html">CryptoRoute</a><span class="f-focus">Routes &amp; Chains</span></li>
+<li><a href="https://bridgepulse.pages.dev/index.html">Bridge Pulse</a><span class="f-focus">Basics</span></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/index.html">Ledger Lane</a><span class="f-focus">Fees &amp; Business</span></li>
+<li><a href="https://tokenroute.pages.dev/index.html">TokenRoute</a><span class="f-focus">Developers &amp; Product</span></li>
+<li><a href="https://blockbriefing.pages.dev/index.html">Block Briefing</a><span class="f-focus">Comparisons &amp; Timing</span></li></ul></div>
+<div><h4>Latest from the network</h4><ul class="f-pop"><li><a href="https://blockbriefing.pages.dev/articles/bl-l2-to-l2-faster.html">Why L2-to-L2 Can Be Faster Than L2-to-Ethereum</a></li>
+<li><a href="https://tokenroute.pages.dev/articles/tr-testing-bridge-flows.html">Testing Bridge Flows on Testnets — What Usually Breaks</a></li>
+<li><a href="https://ledgerlane-ehp.pages.dev/articles/ll-exiting-l2-costs-more.html">Why Exiting an L2 Costs More Than Entering It</a></li>
+<li><a href="https://bridgepulse.pages.dev/articles/bp-what-happens-mid-transfer.html">Lock-and-Mint or Burn-and-Release: What Happens to Your Tokens Mid-Transfer</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>© 2026 Bridge Briefing · Independent crypto desk · Not financial advice.</span>
+<span><a href="../sitemap.xml">Sitemap</a> · <a href="../feed.xml">RSS</a> · <a href="../about.html">About</a></span></div>
+</div></footer>
+</body></html>
